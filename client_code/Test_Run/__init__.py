@@ -1,6 +1,6 @@
 from ._anvil_designer import Test_RunTemplate
 from anvil import *
-from ..Results import Results
+
 import anvil.tables as tables
 import anvil.tables.query as q
 from anvil.tables import app_tables
