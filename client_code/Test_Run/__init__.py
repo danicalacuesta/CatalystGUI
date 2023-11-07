@@ -1,6 +1,6 @@
 from ._anvil_designer import Test_RunTemplate
 from anvil import *
-
+import random
 import anvil.tables as tables
 import anvil.tables.query as q
 from anvil.tables import app_tables
@@ -287,6 +287,10 @@ class Test_Run(Test_RunTemplate):
     self.Cost = (self.kg_p * self.Cost_p + self.kg_m * 0.0138) / (self.kg_p + self.kg_m)  # Adjusted calculation
     self.CC_label.text = self.Cost
 
+  def perfCat(self, **event_args):
+    self.catalystPerf = random.uniform(1.0, 10.0)  # Generating a random decimal between 1.0 and 10.0
+    self.CP_label.text = str(self.catalystPerf)
+
   #stores data to the button when clicked
   def TI_button_clicked(self, **event_args):
     """This method is called when this radio button is selected"""
@@ -569,12 +573,17 @@ class Test_Run(Test_RunTemplate):
         testrun = list(range(1, self.TRc_button_click_count + 1))
         if self.selected_button == self.Pt_button:
             self.costpt()
+            self.perfCat()
         else:
             self.costni()
+            self.perfCat()
         
         self.runcost.append(self.Cost)  # Append the cost to the list
+        self.runcatalyst.append(self.catalystPerf)
         media_obj = anvil.server.call('cost_plot', testrun, self.runcost)
+        media_obj1= anvil.server.call('make_plot2',testrun, self.runcatalyst)
         self.image_2.source = media_obj
+        self.image_1.source=media_obj1
         
     else:
         # Display an error message or handle the case when no button is selected
