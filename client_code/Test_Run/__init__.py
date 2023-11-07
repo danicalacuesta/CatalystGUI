@@ -16,6 +16,8 @@ class Test_Run(Test_RunTemplate):
     # anything with .data is a secondary metal and initialize data
     self.TRc_button_click_count=0
     self.runcost= []
+    self.runcatalyst=[]
+    self.catalystPerf=0
     self.Cost=0
     self.TI_button.data = {
             'EN_p': 1.54,
