@@ -17,7 +17,6 @@ class Test_Run(Test_RunTemplate):
     self.TRc_button_click_count=0
     self.runcost= []
     self.Cost=0
-    self.clicked_button = None
     self.TI_button.data = {
             'EN_p': 1.54,
             'Nelec_p': 4,
@@ -239,45 +238,52 @@ class Test_Run(Test_RunTemplate):
   #click primary metal 
   def Pt_button_clicked(self, **event_args):
       """This method is called when this radio button is selected"""
-      self.clicked_button= 1
-      self.MW_mpt = 195.084
-      self.mol_tot = 100
-      self.percent = float(self.SM_input.text)/100
-      self.mol_p = self.percent*self.mol_tot
-      self.mol_m = (1 - self.percent) * self.mol_tot
-
-      if self.selected_button is not None:
-          self.MW_p = self.selected_button.data['MW_p']
-          self.Cost_p = self.selected_button.data['Cost_p']
-      else:
-            # Set a default value if no button is selected
-          self.MW_p = 0
-          self.Cost_p = 0
-      self.g_p = self.mol_p * self.MW_p
-      self.g_m = self.mol_m * self.MW_mpt
-      self.Cost = (self.g_p * self.Cost_p + self.g_m * 27.8) / (self.g_p + self.g_m)
+      self.selected_button= self.Pt_button
 
   def Ni_button_clicked(self, **event_args):
       """This method is called when this radio button is selected"""
-      self.clicked_button= 2
-      self.MW_mni = 58.6934
-      self.mol_tot = 100
-      self.percent = float(self.SM_input.text) / 100
-      self.mol_p = self.percent * self.mol_tot
-      self.mol_m = (1 - self.percent) * self.mol_tot
+      self.selected_button= self.Ni_button
+    
+  #calculate cost of Pt ONLY
+  def costpt(self, **event_args):
+        """This method is called when this radio button is selected"""
+        self.MW_mpt = 195.084
+        self.mol_tot = 100
+        self.percent = float(self.SM_input.text)/100
+        self.mol_p = self.percent*self.mol_tot
+        self.mol_m = (1 - self.percent) * self.mol_tot
 
-      if self.selected_button is not None:
-          self.MW_p = self.selected_button.data['MW_p']
-          self.Cost_p = self.selected_button.data['Cost_p']
-      else:
+        if self.selected_button is not None:
+            self.MW_p = self.selected_button.data['MW_p']
+            self.Cost_p = self.selected_button.data['Cost_p']
+        else:
+            # Set a default value if no button is selected
+            self.MW_p = 0
+            self.Cost_p = 0
+        self.g_p = self.mol_p * self.MW_p
+        self.g_m = self.mol_m * self.MW_mpt
+        self.Cost = (self.g_p * self.Cost_p + self.g_m * 27.8) / (self.g_p + self.g_m)
+        self.CC_label.text= self.Cost
+  #Calculate cost of NI ONLY
+  def costni(self, **event_args):
+    self.MW_mni = 58.6934
+    self.mol_tot = 100
+    self.percent = float(self.SM_input.text) / 100
+    self.mol_p = self.percent * self.mol_tot
+    self.mol_m = (1 - self.percent) * self.mol_tot
+
+    if self.selected_button is not None:
+        self.MW_p = self.selected_button.data['MW_p']
+        self.Cost_p = self.selected_button.data['Cost_p']
+    else:
         # Set a default value if no button is selected
-          self.MW_p = 0
-          self.Cost_p = 0
+        self.MW_p = 0
+        self.Cost_p = 0
 
-      self.kg_p=(self.mol_p*self.MW_p)/1000
-      self.kg_m = (self.mol_m * self.MW_mni) /1000
-      self.Cost = (self.kg_p * self.Cost_p + self.kg_m * 0.0138) / (self.kg_p + self.kg_m)
-
+    self.kg_p=(self.mol_p*self.MW_p)/1000
+    self.kg_m = (self.mol_m * self.MW_mni) /1000
+    self.Cost = (self.kg_p * self.Cost_p + self.kg_m * 0.0138) / (self.kg_p + self.kg_m)  # Adjusted calculation
+    self.CC_label.text = self.Cost
 
   #stores data to the button when clicked
   def TI_button_clicked(self, **event_args):
@@ -554,21 +560,24 @@ class Test_Run(Test_RunTemplate):
     self.selected_button = self.AU_button
 
   def TRc_button_click(self, **event_args):
-        """This method is called when the button is clicked"""
-        self.TRc_button_click_count += 1
-        if self.clicked_button == 1:
-            self.text_box_1.text = str(self.cost)
-            self.runcost.append(self.Cost)  # Append the cost to the list
-            media_obj = anvil.server.call('cost_plot', testrun, self.runcost)
-            self.image_2.source = media_obj
-        elif self.clicked_button == 2:
-            self.text_box_1.text = str(self.cost)
-            self.runcost.append(self.Cost)  # Append the cost to the list
-            media_obj = anvil.server.call('cost_plot', testrun, self.runcost)
-            self.image_2.source = media_obj
-          
+    """This method is called when the button is clicked"""
+    self.TRc_button_click_count += 1
+    
+    if self.selected_button is not None:
+        testrun = list(range(1, self.TRc_button_click_count + 1))
+        if self.selected_button == self.Pt_button:
+            self.costpt()
         else:
-            # Display an error message or handle the case when no button is selected
-            self.CC_label.text = "Please select a metal button first."
+            self.costni()
+        
+        self.runcost.append(self.Cost)  # Append the cost to the list
+        media_obj = anvil.server.call('cost_plot', testrun, self.runcost)
+        self.image_2.source = media_obj
+        
+    else:
+        # Display an error message or handle the case when no button is selected
+        self.CC_label.text = "Please select a metal button first."
+
+
     
    
