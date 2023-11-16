@@ -573,10 +573,10 @@ class Test_Run(Test_RunTemplate):
         testrun = list(range(1, self.TRc_button_click_count + 1))
         if self.selected_button == self.Pt_button:
             self.costpt()
-            self.perfCat()
+            #self.perfCat()
         else:
             self.costni()
-            self.perfCat()
+            #self.perfCat()
         
         self.runcost.append(self.Cost)  # Append the cost to the list
         self.runcatalyst.append(self.catalystPerf)
