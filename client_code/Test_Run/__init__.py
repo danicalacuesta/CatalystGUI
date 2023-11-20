@@ -73,7 +73,7 @@ class Test_Run(Test_RunTemplate):
             'Cost_p': 0.0328,
             'MW_p': 58.933195
         }
-    self.Ni_button.data = {
+    self.NI_button.data = {
             'EN_p': 1.91,
             'Nelec_p': 10,
             'Ed_p': -1.6,
@@ -118,7 +118,7 @@ class Test_Run(Test_RunTemplate):
       			"Cost_p" : 0.0401,
       			"MW_p" : 95.94,
         }
-    self.Tc_button.data = {
+    self.TC_button.data = {
             "EN_p" : 1.90,
       			"Nelec_p" : 7,
       			"Ed_p" : -1.6,
@@ -222,12 +222,12 @@ class Test_Run(Test_RunTemplate):
       			'Nelec_p' : 10,
       			'Ed_p' : -2.4,
       			'Oxo_p' : 0.1,
-      			'WF_p ': 5.30,
+      			'WF_p': 5.30,
       			'Cost_p' :27.8,
       			'MW_p' : 195.084
         }
     self.AU_button.data = {
-            "EN_p ": 2.54,
+            "EN_p": 2.54,
       			"Nelec_p" : 11,
       			"Ed_p" : -3.4,
       			"Oxo_p" : 0.0,
@@ -236,15 +236,16 @@ class Test_Run(Test_RunTemplate):
       			"MW_p" : 196.96657
         }
     # Initialize button click flags to False
-    self.selected_button= None
+    self.selected_button_prim= None
+    self.selected_button_sec=None
   #click primary metal 
   def Pt_button_clicked(self, **event_args):
       """This method is called when this radio button is selected"""
-      self.selected_button= self.Pt_button
+      self.selected_button_prim= self.Pt_button
 
   def Ni_button_clicked(self, **event_args):
       """This method is called when this radio button is selected"""
-      self.selected_button= self.Ni_button
+      self.selected_button_prim= self.Ni_button
     
   #calculate cost of Pt ONLY
   def costpt(self, **event_args):
@@ -255,13 +256,13 @@ class Test_Run(Test_RunTemplate):
         self.mol_p = self.percent*self.mol_tot
         self.mol_m = (1 - self.percent) * self.mol_tot
 
-        if self.selected_button is not None:
-            self.MW_p = self.selected_button.data['MW_p']
-            self.Cost_p = self.selected_button.data['Cost_p']
-        else:
+        #if self.selected_button is not None:
+        self.MW_p = self.selected_button_sec.data['MW_p']
+        self.Cost_p = self.selected_button_sec.data['Cost_p']
+        #else:
             # Set a default value if no button is selected
-            self.MW_p = 0
-            self.Cost_p = 0
+            #self.MW_p = 0
+            #self.Cost_p = 0
         self.g_p = self.mol_p * self.MW_p
         self.g_m = self.mol_m * self.MW_mpt
         self.Cost = (self.g_p * self.Cost_p + self.g_m * 27.8) / (self.g_p + self.g_m)
@@ -274,17 +275,16 @@ class Test_Run(Test_RunTemplate):
     self.mol_p = self.percent * self.mol_tot
     self.mol_m = (1 - self.percent) * self.mol_tot
 
-    if self.selected_button is not None:
-        self.MW_p = self.selected_button.data['MW_p']
-        self.Cost_p = self.selected_button.data['Cost_p']
-    else:
+    #if self.selected_button is not None:
+    self.MW_p = self.selected_button_sec.data['MW_p']
+    self.Cost_p = self.selected_button_sec.data['Cost_p']
+    #else:
         # Set a default value if no button is selected
-        self.MW_p = 0
-        self.Cost_p = 0
-
-    self.kg_p=(self.mol_p*self.MW_p)/1000
-    self.kg_m = (self.mol_m * self.MW_mni) /1000
-    self.Cost = (self.kg_p * self.Cost_p + self.kg_m * 0.0138) / (self.kg_p + self.kg_m)  # Adjusted calculation
+        #self.MW_p = 0
+        #self.Cost_p = 0
+    self.g_p = self.mol_p * self.MW_p
+    self.g_m = self.mol_m * self.MW_mni
+    self.Cost = (self.g_p * self.Cost_p + self.g_m * 0.0138) / (self.g_p + self.g_m)
     self.CC_label.text = self.Cost
 
   def perfCat(self, **event_args):
@@ -303,8 +303,7 @@ class Test_Run(Test_RunTemplate):
     WF_p = TI_data['WF_p']
     Cost_p = TI_data['Cost_p']
     MW_p = TI_data['MW_p']
-    self.selected_button = self.TI_button
-    
+    self.selected_button_sec = self.TI_button
   def V_button_clicked(self, **event_args):
     """This method is called when this radio button is selected"""
     V_data = self.V_button.data
@@ -315,9 +314,7 @@ class Test_Run(Test_RunTemplate):
     WF_p = V_data['WF_p']
     Cost_p = V_data['Cost_p']
     MW_p = V_data['MW_p']
-    self.selected_button = self.V_button
-    
-
+    self.selected_button_sec = self.V_button
   def Cr_button_clicked(self, **event_args):
     """This method is called when this radio button is selected"""
     Cr_data = self.Cr_button.data
@@ -328,9 +325,7 @@ class Test_Run(Test_RunTemplate):
     WF_p = Cr_data['WF_p']
     Cost_p = Cr_data['Cost_p']
     MW_p = Cr_data['MW_p']
-    self.selected_button = self.Cr_button
-    
-
+    self.selected_button_sec = self.Cr_button
   def MN_button_clicked(self, **event_args):
     """This method is called when this radio button is selected"""
     Mn_data = self.MN_button.data
@@ -341,9 +336,7 @@ class Test_Run(Test_RunTemplate):
     WF_p = Mn_data['WF_p']
     Cost_p = Mn_data['Cost_p']
     MW_p = Mn_data['MW_p']
-    self.selected_button = self.MN_button
-    
-
+    self.selected_button_sec = self.MN_button
   def FE_button_clicked(self, **event_args):
     """This method is called when this radio button is selected"""
     Fe_data = self.FE_button.data
@@ -354,7 +347,7 @@ class Test_Run(Test_RunTemplate):
     WF_p = Fe_data['WF_p']
     Cost_p = Fe_data['Cost_p']
     MW_p = Fe_data['MW_p']
-    self.selected_button = self.FE_button
+    self.selected_button_sec = self.FE_button
   def CO_button_clicked(self, **event_args):
     """This method is called when this radio button is selected"""
     CO_data = self.CO_button.data
@@ -365,7 +358,7 @@ class Test_Run(Test_RunTemplate):
     WF_p = CO_data['WF_p']
     Cost_p = CO_data['Cost_p']
     MW_p = CO_data['MW_p']
-    self.selected_button = self.CO_button
+    self.selected_button_sec = self.CO_button
   def NI_button_clicked(self, **event_args):
     """This method is called when this radio button is selected"""
     Ni_data = self.NI_button.data
@@ -376,7 +369,7 @@ class Test_Run(Test_RunTemplate):
     WF_p = Ni_data['WF_p']
     Cost_p = Ni_data['Cost_p']
     MW_p = Ni_data['MW_p']
-    self.selected_button = self.NI_button
+    self.selected_button_sec = self.NI_button
   def CU_button_clicked(self, **event_args):
     """This method is called when this radio button is selected"""
     Cu_data = self.CU_button.data
@@ -387,7 +380,7 @@ class Test_Run(Test_RunTemplate):
     WF_p = Cu_data['WF_p']
     Cost_p = Cu_data['Cost_p']
     MW_p = Cu_data['MW_p']
-    self.selected_button = self.CU_button
+    self.selected_button_sec = self.CU_button
   def ZR_button_clicked(self, **event_args):
     """This method is called when this radio button is selected"""
     Zr_data = self.ZR_button.data
@@ -398,7 +391,7 @@ class Test_Run(Test_RunTemplate):
     WF_p = Zr_data['WF_p']
     Cost_p = Zr_data['Cost_p']
     MW_p = Zr_data['MW_p']
-    self.selected_button = self.ZR_button
+    self.selected_button_sec = self.ZR_button
   def NB_button_clicked(self, **event_args):
     """This method is called when this radio button is selected"""
     Nb_data = self.NB_button.data
@@ -409,7 +402,7 @@ class Test_Run(Test_RunTemplate):
     WF_p = Nb_data['WF_p']
     Cost_p = Nb_data['Cost_p']
     MW_p = Nb_data['MW_p']
-    self.selected_button = self.NB_button
+    self.selected_button_sec = self.NB_button
   def MO_button_clicked(self, **event_args):
     """This method is called when this radio button is selected"""
     Mo_data = self.MO_button.data
@@ -420,10 +413,10 @@ class Test_Run(Test_RunTemplate):
     WF_p = Mo_data['WF_p']
     Cost_p = Mo_data['Cost_p']
     MW_p = Mo_data['MW_p']
-    self.selected_button = self.MO_button
-  def Tc_button_clicked(self, **event_args):
+    self.selected_button_sec = self.MO_button
+  def TC_button_clicked(self, **event_args):
     """This method is called when this radio button is selected"""
-    Tc_data = self.Tc_button.data
+    Tc_data = self.TC_button.data
     EN_p = Tc_data['EN_p']
     Nelec_p = Tc_data['Nelec_p']
     Ed_p = Tc_data['Ed_p']
@@ -431,7 +424,7 @@ class Test_Run(Test_RunTemplate):
     WF_p = Tc_data['WF_p']
     Cost_p = Tc_data['Cost_p']
     MW_p = Tc_data['MW_p']
-    self.selected_button = self.Tc_button
+    self.selected_button_sec = self.Tc_button
   def RU_button_clicked(self, **event_args):
     """This method is called when this radio button is selected"""
     Ru_data = self.RU_button.data
@@ -442,7 +435,7 @@ class Test_Run(Test_RunTemplate):
     WF_p = Ru_data['WF_p']
     Cost_p = Ru_data['Cost_p']
     MW_p = Ru_data['MW_p']
-    self.selected_button = self.RU_button
+    self.selected_button_sec = self.RU_button
   def RH_button_clicked(self, **event_args):
     """This method is called when this radio button is selected"""
     Rh_data = self.RH_button.data
@@ -453,7 +446,7 @@ class Test_Run(Test_RunTemplate):
     WF_p = Rh_data['WF_p']
     Cost_p = Rh_data['Cost_p']
     MW_p = Rh_data['MW_p']
-    self.selected_button = self.RH_button
+    self.selected_button_sec = self.RH_button
   def PD_button_clicked(self, **event_args):
     """This method is called when this radio button is selected"""
     Pd_data = self.PD_button.data
@@ -464,7 +457,7 @@ class Test_Run(Test_RunTemplate):
     WF_p = Pd_data['WF_p']
     Cost_p = Pd_data['Cost_p']
     MW_p = Pd_data['MW_p']
-    self.selected_button = self.PD_button
+    self.selected_button_sec = self.PD_button
   def AG_button_clicked(self, **event_args):
     """This method is called when this radio button is selected"""
     Ag_data = self.AG_button.data
@@ -475,7 +468,7 @@ class Test_Run(Test_RunTemplate):
     WF_p = Ag_data['WF_p']
     Cost_p = Ag_data['Cost_p']
     MW_p = Ag_data['MW_p']
-    self.selected_button = self.AG_button
+    self.selected_button_sec = self.AG_button
   def HF_button_clicked(self, **event_args):
     """This method is called when this radio button is selected"""
     Hf_data = self.HF_button.data
@@ -486,7 +479,7 @@ class Test_Run(Test_RunTemplate):
     WF_p = Hf_data['WF_p']
     Cost_p = Hf_data['Cost_p']
     MW_p = Hf_data['MW_p']
-    self.selected_button = self.HF_button
+    self.selected_button_sec = self.HF_button
   def TA_button_clicked(self, **event_args):
     """This method is called when this radio button is selected"""
     Ta_data = self.TA_button.data
@@ -497,7 +490,7 @@ class Test_Run(Test_RunTemplate):
     WF_p = Ta_data['WF_p']
     Cost_p = Ta_data['Cost_p']
     MW_p = Ta_data['MW_p']
-    self.selected_button = self.TA_button
+    self.selected_button_sec = self.TA_button
   def W_button_clicked(self, **event_args):
     """This method is called when this radio button is selected"""
     W_data = self.W_button.data
@@ -508,7 +501,7 @@ class Test_Run(Test_RunTemplate):
     WF_p = W_data['WF_p']
     Cost_p = W_data['Cost_p']
     MW_p = W_data['MW_p']
-    self.selected_button = self.W_button
+    self.selected_button_sec = self.W_button
   def RE_button_clicked(self, **event_args):
     """This method is called when this radio button is selected"""
     Re_data = self.RE_button.data
@@ -519,7 +512,7 @@ class Test_Run(Test_RunTemplate):
     WF_p = Re_data['WF_p']
     Cost_p = Re_data['Cost_p']
     MW_p = Re_data['MW_p']
-    self.selected_button = self.RE_button
+    self.selected_button_sec = self.RE_button
   def OS_button_clicked(self, **event_args):
     """This method is called when this radio button is selected"""
     OS_data = self.OS_button.data
@@ -530,7 +523,7 @@ class Test_Run(Test_RunTemplate):
     WF_p = OS_data['WF_p']
     Cost_p = OS_data['Cost_p']
     MW_p = OS_data['MW_p']
-    self.selected_button = self.OS_button
+    self.selected_button_sec = self.OS_button
   def IR_button_clicked(self, **event_args):
     """This method is called when this radio button is selected"""
     Ir_data = self.IR_button.data
@@ -541,7 +534,7 @@ class Test_Run(Test_RunTemplate):
     WF_p = Ir_data['WF_p']
     Cost_p = Ir_data['Cost_p']
     MW_p = Ir_data['MW_p']
-    self.selected_button = self.IR_button
+    self.selected_button_sec = self.IR_button
   def PT_button_clicked(self, **event_args):
     """This method is called when this radio button is selected"""
     Pt_data = self.PT_button.data
@@ -552,7 +545,7 @@ class Test_Run(Test_RunTemplate):
     WF_p = Pt_data['WF_p']
     Cost_p = Pt_data['Cost_p']
     MW_p = Pt_data['MW_p']
-    self.selected_button = self.PT_button
+    self.selected_button_sec = self.PT_button
   def AU_button_clicked(self, **event_args):
     """This method is called when this radio button is selected"""
     Au_data = self.AU_button.data
@@ -563,31 +556,31 @@ class Test_Run(Test_RunTemplate):
     WF_p = Au_data['WF_p']
     Cost_p = Au_data['Cost_p']
     MW_p = Au_data['MW_p']
-    self.selected_button = self.AU_button
+    self.selected_button_sec = self.AU_button
 
   def TRc_button_click(self, **event_args):
     """This method is called when the button is clicked"""
     self.TRc_button_click_count += 1
     
-    if self.selected_button is not None:
-        testrun = list(range(1, self.TRc_button_click_count + 1))
-        if self.selected_button == self.Pt_button:
-            self.costpt()
-            #self.perfCat()
-        else:
-            self.costni()
-            #self.perfCat()
-        
-        self.runcost.append(self.Cost)  # Append the cost to the list
-        self.runcatalyst.append(self.catalystPerf)
-        media_obj = anvil.server.call('cost_plot', testrun, self.runcost)
-        media_obj1= anvil.server.call('make_plot2',testrun, self.runcatalyst)
-        self.image_2.source = media_obj
-        self.image_1.source=media_obj1
-        
+    #if self.selected_button is not None:
+    testrun = list(range(1, self.TRc_button_click_count + 1))
+    if self.selected_button_prim == self.Pt_button:
+        self.costpt()
+        #self.perfCat()
+    elif self.selected_button_prim == self.Ni_button:
+        self.costni()
+        #self.perfCat()
     else:
         # Display an error message or handle the case when no button is selected
         self.CC_label.text = "Please select a metal button first."
+    self.runcost.append(self.Cost)  # Append the cost to the list
+    self.runcatalyst.append(self.catalystPerf)
+    media_obj = anvil.server.call('cost_plot', testrun, self.runcost)
+    media_obj1= anvil.server.call('make_plot2',testrun, self.runcatalyst)
+    self.image_2.source = media_obj
+    self.image_1.source=media_obj1
+        
+    
 
 
     

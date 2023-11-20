@@ -168,9 +168,9 @@ components:
     enabled: true, foreground: '', value: '', visible: true, text: Tc, font_size: null,
     font: Raleway, spacing_above: small, spacing_below: small, italic: false, background: '',
     bold: false, group_name: radioGroup1, underline: false}
-  name: Tc_button
+  name: TC_button
   layout_properties: {grid_position: 'NPBKNX,EVFIID'}
-  event_bindings: {clicked: Tc_button_clicked}
+  event_bindings: {clicked: TC_button_clicked}
 - type: RadioButton
   properties: {role: null, selected: false, align: left, tooltip: '', border: '',
     enabled: true, foreground: '', value: '', visible: true, text: Ru, font_size: null,
