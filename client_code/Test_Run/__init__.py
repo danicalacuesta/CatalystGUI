@@ -566,10 +566,10 @@ class Test_Run(Test_RunTemplate):
     testrun = list(range(1, self.TRc_button_click_count + 1))
     if self.selected_button_prim == self.Pt_button:
         self.costpt()
-        #self.perfCat()
+        self.perfCat()
     elif self.selected_button_prim == self.Ni_button:
         self.costni()
-        #self.perfCat()
+        self.perfCat()
     else:
         # Display an error message or handle the case when no button is selected
         self.CC_label.text = "Please select a metal button first."
