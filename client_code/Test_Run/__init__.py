@@ -287,9 +287,8 @@ class Test_Run(Test_RunTemplate):
     self.Cost = (self.g_p * self.Cost_p + self.g_m * 0.0138) / (self.g_p + self.g_m)
     self.CC_label.text = self.Cost
 
-  def perfCat(self, **event_args):
-    self.catalystPerf = random.uniform(1.0, 10.0)  # Generating a random decimal between 1.0 and 10.0
-    self.CP_label.text = str(self.catalystPerf)
+  def perfCatPT(self, **event_args):
+    self.
 
   #stores data to the button when clicked
   def TI_button_clicked(self, **event_args):
