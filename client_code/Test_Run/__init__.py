@@ -6,6 +6,7 @@ import anvil.tables.query as q
 from anvil.tables import app_tables
 import anvil.server
 from anvil.tables import app_tables
+import numpy as np
 
 
 class Test_Run(Test_RunTemplate):
@@ -287,8 +288,49 @@ class Test_Run(Test_RunTemplate):
     self.Cost = (self.g_p * self.Cost_p + self.g_m * 0.0138) / (self.g_p + self.g_m)
     self.CC_label.text = self.Cost
 
-  def perfCatPT(self, **event_args):
-    self.
+  def perfCat(self, **event_args):
+    self.totalpressure= (self.TP_input)*(10**5)
+    self.totalpressureH2= self.HCOMP_input* self.totalpressure
+    self.totalpressureO2= self.OCOMP_input*self.totalpressure
+    self.pressureinert= (1-self.totalpressureH2-self.totalpressureO2)*self.totalpressure
+    self.ext_rxn= min(2*self.totalpressureO2, self.totalpressureH2)*0.99
+    self.partial_H2= (self.totalpressureH2- self.ext_rxn)/(self.totalpressureH2+self.totalpressureO2+self.pressureinert-0.5*self.ext_rxn)*self.totalpressure
+    self.partial_O2= (self.totalpressureO2-0.5*self.ext_rxn)/(self.totalpressureH2+self.totalpressureO2+self.pressureinert-0.5*self.ext_rxn)*self.totalpressure
+    self.partial_H20= (self.ext_rxn)/(self.totalpressureH2 + self.totalpressureO2 +self.pressureinert - 1/2*self.ext_rxn)*self.totalpressure
+
+    self.kB = 1.38064852*10**(-23) # J/K, Boltzmann Constant
+    self.h = 6.62607004*10**(-34) # J*s, Plank's Constants
+    self.mH2 = 1.00784*2/(6.022*10**23)/1000 # kg, H2 Mass
+    self.mO2 = 31.999/(6.022*10**23)/1000 # kg, O2 Mass
+    self.kB2 = 8.617333262145*10**(-5) # eV/K, Boltzmann Constant
+    self.I_H2 = self.mH2/4*(0.747277565*10**(-10))**2 # kg*m^2, H2 moment of inertia
+    self.I_O2 = self.mO2/4*(1.239620627*10**(-10))**2 # kg*m^2, O2 moment of inertia
+    self.lamb_H = self.h/(2*np.pi*self.mH2*self.kB*self.TEMP_input)**(1/2)
+    self.lamb_O = self.h/(2*np.pi*self.mO2*self.kB*self.TEMP_input)**(1/2)
+
+    self.Zrot_H2 = (8*np.pi*self.I_H2*self.kB*(self.TEMP_input)/2/self.h**2) # H2 rotational partition function
+    self.Zrot_O2 = (8*np.pi*self.I_O2*self.kB*(self.TEMP_input)/2/self.h**2) # O2 rotational partition function
+    self.Ztrans_H2 = self.kB*(self.TEMP_input)/self.P_H2*1/self.lamb_H**3 # H2 translational partition function#11/28 BS idk why i started with this first
+
+  def perCatPT(self, **event_args):
+    self.percent = float(self.SM_input.text) / 100
+    self.EN_p = self.selected_button_sec.data['EN_p']
+    self.Nelec_p= self.selected_button_sec.data['Nelec_p']
+    self.Ed_p= self.selected_button_sec.data['Ed_p']
+    self.Oxo_p= self.selected_button_sec.data['Oxo_p']
+    self.WF_p= self.selected_button_sec.data['WF_p']
+    
+    self.EN = self.percent*self.EN_p + (1-self.percent)*2.28
+    self.Nelec = self.percent*self.Nelec_p + (1-self.percent)*10
+    self.Ed = self.percent*self.Ed_p + (1-self.percent)*-2.4
+    self.Oxo = self.percent*self.Oxo_p + (1-self.percent)*0.1
+    self.WF = self.percent*self.WF_p + (1-self.percent)*5.30
+    
+    self.E_H_111 = 4.213030693027572 + -0.32727538*self.EN + 0.05669554*self.Nelec + -0.09761938*self.Ed + 0.11309732*self.Oxo + -0.87419596*self.WF
+    self.E_O_111 = -11.956527141179059 + 1.50473495*self.EN + 0.68739438*self.Nelec + -0.41262222*self.Ed + -2.47668493*self.Oxo + -0.01832057*self.WF
+    E_OH_111 = 3.9529494317252314 + -0.87687441*self.EN + -0.53206556*self.Nelec + 0.22864321*self.Ed + 0.72153466*self.Oxo + 0.72189822*self.WF
+    
+    
 
   #stores data to the button when clicked
   def TI_button_clicked(self, **event_args):
