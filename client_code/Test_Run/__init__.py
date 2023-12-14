@@ -3,9 +3,7 @@ from anvil import *
 import random
 import anvil.tables as tables
 import anvil.tables.query as q
-from anvil.tables import app_tables
 import anvil.server
-from anvil.tables import app_tables
 import numpy as np
 
 
@@ -288,7 +286,7 @@ class Test_Run(Test_RunTemplate):
     self.Cost = (self.g_p * self.Cost_p + self.g_m * 0.0138) / (self.g_p + self.g_m)
     self.CC_label.text = self.Cost
 
-  def perfCat(self, **event_args):
+  def perfCatPT(self, **event_args):
     self.totalpressure= (self.TP_input)*(10**5)
     self.totalpressureH2= self.HCOMP_input* self.totalpressure
     self.totalpressureO2= self.OCOMP_input*self.totalpressure
@@ -305,14 +303,14 @@ class Test_Run(Test_RunTemplate):
     self.kB2 = 8.617333262145*10**(-5) # eV/K, Boltzmann Constant
     self.I_H2 = self.mH2/4*(0.747277565*10**(-10))**2 # kg*m^2, H2 moment of inertia
     self.I_O2 = self.mO2/4*(1.239620627*10**(-10))**2 # kg*m^2, O2 moment of inertia
+
+    #NUMPY STUFF
     self.lamb_H = self.h/(2*np.pi*self.mH2*self.kB*self.TEMP_input)**(1/2)
     self.lamb_O = self.h/(2*np.pi*self.mO2*self.kB*self.TEMP_input)**(1/2)
 
     self.Zrot_H2 = (8*np.pi*self.I_H2*self.kB*(self.TEMP_input)/2/self.h**2) # H2 rotational partition function
     self.Zrot_O2 = (8*np.pi*self.I_O2*self.kB*(self.TEMP_input)/2/self.h**2) # O2 rotational partition function
     self.Ztrans_H2 = self.kB*(self.TEMP_input)/self.P_H2*1/self.lamb_H**3 # H2 translational partition function#11/28 BS idk why i started with this first
-
-  def perCatPT(self, **event_args):
     self.percent = float(self.SM_input.text) / 100
     self.EN_p = self.selected_button_sec.data['EN_p']
     self.Nelec_p= self.selected_button_sec.data['Nelec_p']
@@ -329,6 +327,19 @@ class Test_Run(Test_RunTemplate):
     self.E_H_111 = 4.213030693027572 + -0.32727538*self.EN + 0.05669554*self.Nelec + -0.09761938*self.Ed + 0.11309732*self.Oxo + -0.87419596*self.WF
     self.E_O_111 = -11.956527141179059 + 1.50473495*self.EN + 0.68739438*self.Nelec + -0.41262222*self.Ed + -2.47668493*self.Oxo + -0.01832057*self.WF
     E_OH_111 = 3.9529494317252314 + -0.87687441*self.EN + -0.53206556*self.Nelec + 0.22864321*self.Ed + 0.72153466*self.Oxo + 0.72189822*self.WF
+    
+    self.Ke_H = 1/(self.Zrot_H2*self.Ztrans_H2)* np.exp(-2*self.E_H_111/self.kB2/self.T) # missing vibrations
+    self.Ke_O = 1/(self.Zrot_O2*self.Ztrans_O2)*np.exp(-2*self.E_O_111/kB2/self.T) # missing vibrations
+    self.Ke_OH = np.exp(-self.E_OH_111/self.kB2/self.T) # missing vibrations
+    self.tS_surf = (1 + (self.Ke_H*self.P_H2)**(1/2) + (self.Ke_O*self.P_O2)**(1/2) + self.Ke_OH *(self.Ke_H*self.P_H2*self.Ke_O*self.P_O2)**(1/2))**(-1)
+    self.tH_surf = (self.Ke_H*self.P_H2)**(1/2)*self.tS_surf
+    self.tO_surf = (self.Ke_O*self.P_O2)**(1/2)*self.tS_surf
+    self.tOH_surf = self.Ke_OH*(self.Ke_H*self.P_H2*self.Ke_O*self.P_O2)**(1/2)*self.tS_surf
+    self.catal_perf = np.log10(self.kB*T/self.h*self.tOH_surf*self.tH_surf)
+    self.CP_label.text= self.catal_perf
+
+	
+    
     
     
 

@@ -53,6 +53,10 @@ def make_plot3():
   # Return this plot as a PNG image in a Media object, MPL means matplotlib
   return anvil.mpl_util.plot_image()
 
+
+
+
+
   
 
 
