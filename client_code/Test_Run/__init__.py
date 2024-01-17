@@ -4,8 +4,6 @@ import random
 import anvil.tables as tables
 import anvil.tables.query as q
 import anvil.server
-import numpy as np
-
 
 class Test_Run(Test_RunTemplate):
   def __init__(self, **properties):
@@ -295,7 +293,8 @@ class Test_Run(Test_RunTemplate):
     self.partial_H2= (self.totalpressureH2- self.ext_rxn)/(self.totalpressureH2+self.totalpressureO2+self.pressureinert-0.5*self.ext_rxn)*self.totalpressure
     self.partial_O2= (self.totalpressureO2-0.5*self.ext_rxn)/(self.totalpressureH2+self.totalpressureO2+self.pressureinert-0.5*self.ext_rxn)*self.totalpressure
     self.partial_H20= (self.ext_rxn)/(self.totalpressureH2 + self.totalpressureO2 +self.pressureinert - 1/2*self.ext_rxn)*self.totalpressure
-
+    self.TEMP_input= self.TEMP_input.text
+    
     self.kB = 1.38064852*10**(-23) # J/K, Boltzmann Constant
     self.h = 6.62607004*10**(-34) # J*s, Plank's Constants
     self.mH2 = 1.00784*2/(6.022*10**23)/1000 # kg, H2 Mass
@@ -303,7 +302,7 @@ class Test_Run(Test_RunTemplate):
     self.kB2 = 8.617333262145*10**(-5) # eV/K, Boltzmann Constant
     self.I_H2 = self.mH2/4*(0.747277565*10**(-10))**2 # kg*m^2, H2 moment of inertia
     self.I_O2 = self.mO2/4*(1.239620627*10**(-10))**2 # kg*m^2, O2 moment of inertia
-
+  
     #NUMPY STUFF
     self.lamb_H = self.h/(2*np.pi*self.mH2*self.kB*self.TEMP_input)**(1/2)
     self.lamb_O = self.h/(2*np.pi*self.mO2*self.kB*self.TEMP_input)**(1/2)
@@ -339,8 +338,6 @@ class Test_Run(Test_RunTemplate):
     self.CP_label.text= self.catal_perf
 
 	
-    
-    
     
 
   #stores data to the button when clicked
@@ -613,8 +610,6 @@ class Test_Run(Test_RunTemplate):
   def TRc_button_click(self, **event_args):
     """This method is called when the button is clicked"""
     self.TRc_button_click_count += 1
-    
-    #if self.selected_button is not None:
     testrun = list(range(1, self.TRc_button_click_count + 1))
     if self.selected_button_prim == self.Pt_button:
         self.costpt()
@@ -628,7 +623,7 @@ class Test_Run(Test_RunTemplate):
     self.runcost.append(self.Cost)  # Append the cost to the list
     self.runcatalyst.append(self.catalystPerf)
     media_obj = anvil.server.call('cost_plot', testrun, self.runcost)
-    media_obj1= anvil.server.call('make_plot2',testrun, self.runcatalyst)
+    media_obj1= anvil.server.call('catalyst_plot',testrun, self.runcatalyst)
     self.image_2.source = media_obj
     self.image_1.source=media_obj1
         

@@ -24,7 +24,7 @@ def cost_plot(testrun,runcost):
 
 
 @anvil.server.callable
-def make_plot2(testrun, runcatalyst):
+def catalyst_plot(testrun, runcatalyst):
   # Create random 
   x = [testrun]
   y = [runcatalyst]
@@ -41,17 +41,9 @@ def make_plot2(testrun, runcatalyst):
   return anvil.mpl_util.plot_image()
 
 @anvil.server.callable
-def make_plot3():
-  # Create random 
-  x = [testrun]
-  y = np.random.rand(5)
-  
-  # Plot it in the normal Matplotlib way
-  plt.figure(1, figsize=(10,5))
-  plt.plot(x, y, 'crimson')  
-  
-  # Return this plot as a PNG image in a Media object, MPL means matplotlib
-  return anvil.mpl_util.plot_image()
+def 
+
+
 
 
 
