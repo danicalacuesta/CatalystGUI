@@ -41,7 +41,7 @@ def catalyst_plot(testrun, runcatalyst):
   return anvil.mpl_util.plot_image()
 
 @anvil.server.callable
-def 
+def numpyperformance():
 
 
 
