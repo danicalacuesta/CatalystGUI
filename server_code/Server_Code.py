@@ -43,7 +43,7 @@ def catalyst_plot(testrun, runcatalyst):
 @anvil.server.callable
 def numpyperformance(TP_input, totalpressure, totalpressureH2, totalpressureO2, pressureinert, ext_rxn, partial_H2, partial_O2, partial_H20, Kb, h, mH2, mO2, kB2, I_H2, I_O2, percent, EN_P, Nelec_p, Ed_p, Oxo_p, WF_p, EN, Nelec, Ed, Oxo, WF, E_H_111, E_O_111, E_OH_111):
   
-  totalpressure= float(TP_input.text)*(10**5)
+  #totalpressure= float(TP_input.text)*(10**5)
   totalpressureH2= float(HCOMP_input.text)* totalpressure
   totalpressureO2= float(OCOMP_input.text)*totalpressure
   pressureinert= (1-totalpressureH2-totalpressureO2)*totalpressure
@@ -74,14 +74,16 @@ def numpyperformance(TP_input, totalpressure, totalpressureH2, totalpressureO2, 
   E_H_111 = 4.213030693027572 + -0.32727538*EN + 0.05669554*Nelec + -0.09761938*Ed + 0.11309732*Oxo + -0.87419596*WF
   E_O_111 = -11.956527141179059 + 1.50473495*EN + 0.68739438*Nelec + -0.41262222*Ed + -2.47668493*Oxo + -0.01832057*WF
   E_OH_111 = 3.9529494317252314 + -0.87687441*EN + -0.53206556*Nelec + 0.22864321*Ed + 0.72153466*Oxo + 0.72189822*WF
-    
+
+  #ab 10 decimal places for pi
   lamb_H = h/(2*np.pi*mH2*kB*TEMP_input)**(1/2)
   lamb_O = h/(2*np.pi*mO2*kB*TEMP_input)**(1/2)
 
   Zrot_H2 = (8*np.pi*I_H2*kB*(TEMP_input)/2/h**2) # H2 rotational partition function
   Zrot_O2 = (8*np.pi*I_O2*kB*(TEMP_input)/2/h**2) # O2 rotational partition function
   Ztrans_H2 = kB*(TEMP_input)/P_H2*1/lamb_H**3 # H2 translational partition function#11/28 BS idk why i started with this first
-    
+
+  #exp will be 2.7..., then **(-2*E_H_111/kB2/T)
   Ke_H = 1/(Zrot_H2*Ztrans_H2)* np.exp(-2*E_H_111/kB2/T) # missing vibrations
   Ke_O = 1/(Zrot_O2*Ztrans_O2)*np.exp(-2*E_O_111/kB2/T) # missing vibrations
   Ke_OH = np.exp(-E_OH_111/kB2/T) # missing vibrations
@@ -89,6 +91,7 @@ def numpyperformance(TP_input, totalpressure, totalpressureH2, totalpressureO2, 
   tH_surf = (Ke_H*P_H2)**(1/2)*tS_surf
   tO_surf = (Ke_O*P_O2)**(1/2)*tS_surf
   tOH_surf = Ke_OH*(Ke_H*P_H2*Ke_O*P_O2)**(1/2)*tS_surf
+  #STOP HERE 
   catal_perf = np.log10(kB*T/h*tOH_surf*tH_surf)
   return catal_perf
 
