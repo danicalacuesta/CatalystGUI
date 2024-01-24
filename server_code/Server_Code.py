@@ -41,7 +41,7 @@ def catalyst_plot(testrun, runcatalyst):
   return anvil.mpl_util.plot_image()
 
 @anvil.server.callable
-def numpyperformance(totalpressure, totalpressureH2, totalpressureO2, pressureinert, ext_rxn, partial_H2, partial_O2, partial_H20, Kb, h, mH2, mO2, kB2, I_H2, I_O2, percent, EN_P, Nelec_p, Ed_p, Oxo_p, WF_p, EN, Nelec, Ed, Oxo, WF, E_H_111, E_O_111, E_OH_111):
+def numpyperformance(TP_input, totalpressure, totalpressureH2, totalpressureO2, pressureinert, ext_rxn, partial_H2, partial_O2, partial_H20, Kb, h, mH2, mO2, kB2, I_H2, I_O2, percent, EN_P, Nelec_p, Ed_p, Oxo_p, WF_p, EN, Nelec, Ed, Oxo, WF, E_H_111, E_O_111, E_OH_111):
   
   totalpressure= float(TP_input.text)*(10**5)
   totalpressureH2= float(HCOMP_input.text)* totalpressure
