@@ -319,11 +319,7 @@ class Test_Run(Test_RunTemplate):
     self.E_O_111 = -11.956527141179059 + 1.50473495*self.EN + 0.68739438*self.Nelec + -0.41262222*self.Ed + -2.47668493*self.Oxo + -0.01832057*self.WF
     self.E_OH_111 = 3.9529494317252314 + -0.87687441*self.EN + -0.53206556*self.Nelec + 0.22864321*self.Ed + 0.72153466*self.Oxo + 0.72189822*self.WF
     
-    #NUMPY STUFF
-    #catal_perf= anvil.server.call('numpyperformance', totalpressure, totalpressureH2, totalpressureO2, pressureinert, ext_rxn, partial_H2, partial_O2, partial_H20, Kb, h, mH2, mO2, kB2, I_H2, I_O2, percent, EN_P, Nelec_p, Ed_p, Oxo_p, WF_p, EN, Nelec, Ed, Oxo, WF, E_H_111, E_O_111, E_OH_111)
-    catal_perf = anvil.server.call('numpyperformance',self.TP_input, self.totalpressure, self.totalpressureH2, self.totalpressureO2, self.pressureinert, self.ext_rxn, self.partial_H2, self.partial_O2, self.partial_H20, self.kB, self.h, self.mH2, self.mO2, self.kB2, self.I_H2, self.I_O2, self.percent, self.EN_p, self.Nelec_p, self.Ed_p, self.Oxo_p, self.WF_p, self.EN, self.Nelec, self.Ed, self.Oxo, self.WF, self.E_H_111, self.E_O_111, self.E_OH_111)
-
-    self.CP_label.text= self.catal_perf
+    
 
 	
     
