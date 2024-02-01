@@ -303,6 +303,13 @@ class Test_Run(Test_RunTemplate):
     self.I_H2 = self.mH2/4*(0.747277565*10**(-10))**2 # kg*m^2, H2 moment of inertia
     self.I_O2 = self.mO2/4*(1.239620627*10**(-10))**2 # kg*m^2, O2 moment of inertia
 
+    lamb_H = h/(2*3.1415926535*mH2*kB*T)**(1/2)
+    lamb_O = h/(2*3.1415926535*mO2*kB*T)**(1/2)
+    Zrot_H2 = (8*3.1415926535*I_H2*kB*T/2/h**2) # H2 rotational partition function
+    Zrot_O2 = (8*3.1415926535*I_O2*kB*T/2/h**2) # O2 rotational partition function
+    Ztrans_H2 = kB*T/P_H2*1/lamb_H**3 # H2 translational partition function
+    Ztrans_O2 = kB*T/P_O2*1/lamb_O**3 # O2 translational partition function
+
     
     self.percent = float(self.SM_input.text) / 100
     self.EN_p = self.selected_button_sec.data['EN_p']
