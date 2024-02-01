@@ -284,7 +284,7 @@ class Test_Run(Test_RunTemplate):
     self.Cost = (self.g_p * self.Cost_p + self.g_m * 0.0138) / (self.g_p + self.g_m)
     self.CC_label.text = self.Cost
 
-  def perfCat(self, **event_args):
+  def perfCat_PT(self, **event_args):
     self.totalpressure= float(self.TP_input.text)*(10**5)
     self.totalpressureH2= float(self.HCOMP_input.text)* self.totalpressure
     self.totalpressureO2= float(self.OCOMP_input.text)*self.totalpressure
