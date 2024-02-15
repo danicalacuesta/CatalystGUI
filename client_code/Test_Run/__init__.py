@@ -286,6 +286,7 @@ class Test_Run(Test_RunTemplate):
 
   def perfCat_PT(self, **event_args):
     self.T= float(self.TEMP_input.text)
+    self.pi=3.141592653589793
     self.totalpressure= float(self.TP_input.text)*(10**5)
     self.totalpressureH2= float(self.HCOMP_input.text)* self.totalpressure
     self.totalpressureO2= float(self.OCOMP_input.text)*self.totalpressure
@@ -304,13 +305,22 @@ class Test_Run(Test_RunTemplate):
     self.I_H2 = self.mH2/4*(0.747277565*10**(-10))**2 # kg*m^2, H2 moment of inertia
     self.I_O2 = self.mO2/4*(1.239620627*10**(-10))**2 # kg*m^2, O2 moment of inertia
 
-    self.lamb_H = self.h/(2*3.1415926535*self.mH2*self.kB*self.T)**(1/2)
-    self.lamb_O = self.h/(2*3.1415926535*self.mO2*self.kB*self.T)**(1/2)
-    self.Zrot_H2 = (8*3.1415926535*self.I_H2*self.kB*self.T/2/self.h**2) # H2 rotational partition function
-    self.Zrot_O2 = (8*3.1415926535*self.I_O2*self.kB*self.T/2/self.h**2) # O2 rotational partition function
+    self.lamb_H = self.h/(2*self.pi*self.mH2*self.kB*self.T)**(1/2)
+    self.lamb_O = self.h/(2*self.pi*self.mO2*self.kB*self.T)**(1/2)
+    self.Zrot_H2 = (8*self.pi*self.I_H2*self.kB*self.T/2/self.h**2) # H2 rotational partition function
+    self.Zrot_O2 = (8*self.pi*self.I_O2*self.kB*self.T/2/self.h**2) # O2 rotational partition function
     self.Ztrans_H2 = self.kB*self.T/self.partial_H2*1/self.lamb_H**3 # H2 translational partition function
     self.Ztrans_O2 = self.kB*self.T/self.partial_O2*1/self.lamb_O**3 # O2 translational partition function
-
+    #WHAT IS EADS_H again?!!!!
+    self.Ke_H = 1/(self.Zrot_H2*self.Ztrans_H2)*2**(-2*self.Eads_H/self.kB2/self.T/0.6931471805599453) #np.exp(-2*Eads_H/kB2/T) # missing vibrations
+    self.Ke_O = 1/(self.Zrot_O2*self.Ztrans_O2)*2**(-2*self.Eads_O/self.kB2/self.T/0.6931471805599453) # np.exp(-2*Eads_O/kB2/T) # missing vibrations
+    self.Ke_OH = 2**(-(self.Erxn_OH)/self.kB2/self.T/0.6931471805599453) # np.exp(-Erxn_OH/kB2/T) # missing vibrations
+    ## equilibrium coverages
+    self.tS_surf = (1 + (self.Ke_H*P_H2)**(1/2) + (self.Ke_O*P_O2)**(1/2) + self.Ke_OH*(self.Ke_H*self.P_H2*self.Ke_O*self.P_O2)**(1/2))**(-1)
+    self.tH_surf = (self.Ke_H*self.P_H2)**(1/2)*self.tS_surf
+    self.tO_surf = (self.Ke_O*P_O2)**(1/2)*self.tS_surf
+    self.tOH_surf = self.Ke_OH*(self.Ke_H*self.P_H2*self.Ke_O*P_O2)**(1/2)*self.tS_surf
+    
     self.percent = float(self.SM_input.text) / 100
     self.EN_p = self.selected_button_sec.data['EN_p']
     self.Nelec_p= self.selected_button_sec.data['Nelec_p']
@@ -326,21 +336,23 @@ class Test_Run(Test_RunTemplate):
     self.E_H_111 = 4.213030693027572 + -0.32727538*self.EN + 0.05669554*self.Nelec + -0.09761938*self.Ed + 0.11309732*self.Oxo + -0.87419596*self.WF
     self.E_O_111 = -11.956527141179059 + 1.50473495*self.EN + 0.68739438*self.Nelec + -0.41262222*self.Ed + -2.47668493*self.Oxo + -0.01832057*self.WF
     self.E_OH_111 = 3.9529494317252314 + -0.87687441*self.EN + -0.53206556*self.Nelec + 0.22864321*self.Ed + 0.72153466*self.Oxo + 0.72189822*self.WF
-    #replace EADS with something
-    self.Ke_H = 1/(self.Zrot_H2*self.Ztrans_H2)*2.7182818284**(-2*self.E_H_111/self.kB2/self.T)
-    self.Ke_O = 1/(self.Zrot_O2*self.Ztrans_O2)*2.7182818284**(-2*self.E_O_111/self.kB2/self.T)
-    self.Ke_OH = 2.7182818284**(-self.Erxn_OH/self.kB2/self.T)
 
-    self.tS_surf = (1 + (self.Ke_H*self.partial_H2)**(1/2) + (self.Ke_O*partial_O2)**(1/2) + self.Ke_OH*(self.Ke_H*self.partial_H2*self.Ke_O*partial_O2)**(1/2))**(-1)
-    self.tH_surf = (self.Ke_H*self.partial_H2)**(1/2)*self.tS_surf
-    self.tO_surf = (self.Ke_O*self.partial_O2)**(1/2)*self.tS_surf
-    self.tOH_surf = self.Ke_OH*(self.Ke_H*self.partial_H2*self.Ke_O*self.partial_O2)**(1/2)*self.tS_surf
+    self.x = self.kB*self.T/self.h*self.tOH_surf*self.tH_surf
+    self.mag_cnt = 0
+    if self.x > 10:
+        while self.x > 10:
+            self.x = self.x/10
+            self.mag_cnt = self.mag_cnt + 1
+    elif self.x < 1:
+        while self.x < 1:
+            self.x = self.x*10
+            self.mag_cnt = self.mag_cnt - 1
+        
+    self.chunk = (self.x-1)/(self.x+1)
+    self.catal_perf = 2*(self.chunk + 1/3*self.chunk**3 + 1/5*self.chunk**5 + 1/7*self.chunk**7 + 1/9*self.chunk**9 + 1/11*self.chunk**11 + 1/13*self.chunk**13 + 1/15*self.chunk**15 + 1/17*self.chunk**17)/2.302585092994046 + self.mag_cnt
+    self.CP_label.text= self.catal_perf
     
     
-    
-
-    self.catal_perf_magnitude = (self.kB*self.T/self.h*self.tOH_surf*self.tH_surf)
-    self.CP_label.text= self.catal_perf_magnitude
     
 
 	
