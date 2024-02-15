@@ -311,7 +311,7 @@ class Test_Run(Test_RunTemplate):
     self.Zrot_O2 = (8*self.pi*self.I_O2*self.kB*self.T/2/self.h**2) # O2 rotational partition function
     self.Ztrans_H2 = self.kB*self.T/self.partial_H2*1/self.lamb_H**3 # H2 translational partition function
     self.Ztrans_O2 = self.kB*self.T/self.partial_O2*1/self.lamb_O**3 # O2 translational partition function
-    #WHAT IS EADS_H again?!!!!
+    #WHAT IS EADS_H again?!!!! same as E_H_111-> EADS_H=>EAO_111, E_O_111->EADS_O,  ERXN=>E_OH_111
     self.Ke_H = 1/(self.Zrot_H2*self.Ztrans_H2)*2**(-2*self.Eads_H/self.kB2/self.T/0.6931471805599453) #np.exp(-2*Eads_H/kB2/T) # missing vibrations
     self.Ke_O = 1/(self.Zrot_O2*self.Ztrans_O2)*2**(-2*self.Eads_O/self.kB2/self.T/0.6931471805599453) # np.exp(-2*Eads_O/kB2/T) # missing vibrations
     self.Ke_OH = 2**(-(self.Erxn_OH)/self.kB2/self.T/0.6931471805599453) # np.exp(-Erxn_OH/kB2/T) # missing vibrations
