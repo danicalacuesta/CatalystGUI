@@ -311,15 +311,6 @@ class Test_Run(Test_RunTemplate):
     self.Zrot_O2 = (8*self.pi*self.I_O2*self.kB*self.T/2/self.h**2) # O2 rotational partition function
     self.Ztrans_H2 = self.kB*self.T/self.partial_H2*1/self.lamb_H**3 # H2 translational partition function
     self.Ztrans_O2 = self.kB*self.T/self.partial_O2*1/self.lamb_O**3 # O2 translational partition function
-    #WHAT IS EADS_H again?!!!! same as E_H_111-> EADS_H=>EAO_111, E_O_111->EADS_O,  ERXN=>E_OH_111
-    self.Ke_H = 1/(self.Zrot_H2*self.Ztrans_H2)*2**(-2*self.E_H_111/self.kB2/self.T/0.6931471805599453) #np.exp(-2*Eads_H/kB2/T) # missing vibrations
-    self.Ke_O = 1/(self.Zrot_O2*self.Ztrans_O2)*2**(-2*self.E_O_111/self.kB2/self.T/0.6931471805599453) # np.exp(-2*Eads_O/kB2/T) # missing vibrations
-    self.Ke_OH = 2**(-(self.E_OH_111)/self.kB2/self.T/0.6931471805599453) # np.exp(-Erxn_OH/kB2/T) # missing vibrations
-    self.tS_surf = (1 + (self.Ke_H*P_H2)**(1/2) + (self.Ke_O*P_O2)**(1/2) + self.Ke_OH*(self.Ke_H*self.P_H2*self.Ke_O*self.P_O2)**(1/2))**(-1)
-    self.tH_surf = (self.Ke_H*self.P_H2)**(1/2)*self.tS_surf
-    self.tO_surf = (self.Ke_O*P_O2)**(1/2)*self.tS_surf
-    self.tOH_surf = self.Ke_OH*(self.Ke_H*self.P_H2*self.Ke_O*P_O2)**(1/2)*self.tS_surf
-    
     self.percent = float(self.SM_input.text) / 100
     self.EN_p = self.selected_button_sec.data['EN_p']
     self.Nelec_p= self.selected_button_sec.data['Nelec_p']
@@ -335,24 +326,33 @@ class Test_Run(Test_RunTemplate):
     self.E_H_111 = 4.213030693027572 + -0.32727538*self.EN + 0.05669554*self.Nelec + -0.09761938*self.Ed + 0.11309732*self.Oxo + -0.87419596*self.WF
     self.E_O_111 = -11.956527141179059 + 1.50473495*self.EN + 0.68739438*self.Nelec + -0.41262222*self.Ed + -2.47668493*self.Oxo + -0.01832057*self.WF
     self.E_OH_111 = 3.9529494317252314 + -0.87687441*self.EN + -0.53206556*self.Nelec + 0.22864321*self.Ed + 0.72153466*self.Oxo + 0.72189822*self.WF
-
-    self.x = self.kB*self.T/self.h*self.tOH_surf*self.tH_surf
-    self.mag_cnt = 0
-    if self.x > 10:
-        while self.x > 10:
-            self.x = self.x/10
-            self.mag_cnt = self.mag_cnt + 1
-    elif self.x < 1:
-        while self.x < 1:
-            self.x = self.x*10
-            self.mag_cnt = self.mag_cnt - 1
-        
-    self.chunk = (self.x-1)/(self.x+1)
+    #WHAT IS EADS_H again?!!!! same as E_H_111-> EADS_H=>EAO_111, E_O_111->EADS_O,  ERXN=>E_OH_111
+    self.Ke_H = 1/(self.Zrot_H2*self.Ztrans_H2)*2**(-2*self.E_H_111/self.kB2/self.T/0.6931471805599453) #np.exp(-2*Eads_H/kB2/T) # missing vibrations OUT OF RANGE WHAT WHYYYY 
+    # self.Ke_O = 1/(self.Zrot_O2*self.Ztrans_O2)*2**(-2*self.E_O_111/self.kB2/self.T/0.6931471805599453) # np.exp(-2*Eads_O/kB2/T) # missing vibrations
+    # self.Ke_OH = 2**(-(self.E_OH_111)/self.kB2/self.T/0.6931471805599453) # np.exp(-Erxn_OH/kB2/T) # missing vibrations
+    # self.tS_surf = (1 + (self.Ke_H*P_H2)**(1/2) + (self.Ke_O*P_O2)**(1/2) + self.Ke_OH*(self.Ke_H*self.P_H2*self.Ke_O*self.P_O2)**(1/2))**(-1)
+    # self.tH_surf = (self.Ke_H*self.P_H2)**(1/2)*self.tS_surf
+    # self.tO_surf = (self.Ke_O*P_O2)**(1/2)*self.tS_surf
+    # self.tOH_surf = self.Ke_OH*(self.Ke_H*self.P_H2*self.Ke_O*P_O2)**(1/2)*self.tS_surf
     
 
-    ## equilibrium coverages
-    self.catal_perf = 2*(self.chunk + 1/3*self.chunk**3 + 1/5*self.chunk**5 + 1/7*self.chunk**7 + 1/9*self.chunk**9 + 1/11*self.chunk**11 + 1/13*self.chunk**13 + 1/15*self.chunk**15 + 1/17*self.chunk**17)/2.302585092994046 + self.mag_cnt
-    self.CP_label.text= self.catal_perf
+    # self.x = self.kB*self.T/self.h*self.tOH_surf*self.tH_surf
+    # self.mag_cnt = 0
+    # if self.x > 10:
+    #     while self.x > 10:
+    #         self.x = self.x/10
+    #         self.mag_cnt = self.mag_cnt + 1
+    # elif self.x < 1:
+    #     while self.x < 1:
+    #         self.x = self.x*10
+    #         self.mag_cnt = self.mag_cnt - 1
+        
+    # self.chunk = (self.x-1)/(self.x+1)
+    
+
+    # ## equilibrium coverages
+    # self.catal_perf = 2*(self.chunk + 1/3*self.chunk**3 + 1/5*self.chunk**5 + 1/7*self.chunk**7 + 1/9*self.chunk**9 + 1/11*self.chunk**11 + 1/13*self.chunk**13 + 1/15*self.chunk**15 + 1/17*self.chunk**17)/2.302585092994046 + self.mag_cnt
+    self.CP_label.text= self.Ke_H
     
     
     
