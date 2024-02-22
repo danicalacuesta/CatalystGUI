@@ -322,7 +322,7 @@ class Test_Run(Test_RunTemplate):
     self.Ed = self.percent*self.Ed_p + (1-self.percent)*-2.4
     self.Oxo = self.percent*self.Oxo_p + (1-self.percent)*0.1
     self.WF = self.percent*self.WF_p + (1-self.percent)*5.30
-    
+    #EH returns 0s for both functions, which is why they return the same value for both oh no
     self.E_H_111 = 4.213030693027572 + -0.32727538*self.EN + 0.05669554*self.Nelec + -0.09761938*self.Ed + 0.11309732*self.Oxo + -0.87419596*self.WF
     self.E_O_111 = -11.956527141179059 + 1.50473495*self.EN + 0.68739438*self.Nelec + -0.41262222*self.Ed + -2.47668493*self.Oxo + -0.01832057*self.WF
     self.E_OH_111 = 3.9529494317252314 + -0.87687441*self.EN + -0.53206556*self.Nelec + 0.22864321*self.Ed + 0.72153466*self.Oxo + 0.72189822*self.WF
@@ -353,15 +353,79 @@ class Test_Run(Test_RunTemplate):
     
 
     ## equilibrium coverages
-    self.catal_perf = 2*(self.chunk + 1/3*self.chunk**3 + 1/5*self.chunk**5 + 1/7*self.chunk**7 + 1/9*self.chunk**9 + 1/11*self.chunk**11 + 1/13*self.chunk**13 + 1/15*self.chunk**15 + 1/17*self.chunk**17)/2.302585092994046 + self.mag_cnt
-    self.CP_label.text= self.catal_perf
+    self.catalystPerf = 2*(self.chunk + 1/3*self.chunk**3 + 1/5*self.chunk**5 + 1/7*self.chunk**7 + 1/9*self.chunk**9 + 1/11*self.chunk**11 + 1/13*self.chunk**13 + 1/15*self.chunk**15 + 1/17*self.chunk**17)/2.302585092994046 + self.mag_cnt
+    self.CP_label.text= self.catalystPerf
     
+  def perfCat_Ni(self, **event_args):
+    self.T= float(self.TEMP_input.text)
+    self.pi=3.141592653589793
+    self.totalpressure= float(self.TP_input.text)*(10**5)
+    self.totalpressureH2= float(self.HCOMP_input.text)* self.totalpressure
+    self.totalpressureO2= float(self.OCOMP_input.text)*self.totalpressure
     
+    self.pressureinert= (1-self.totalpressureH2-self.totalpressureO2)*self.totalpressure
+    self.ext_rxn= min(2*self.totalpressureO2, self.totalpressureH2)*0.99
+    self.partial_H2= (self.totalpressureH2- self.ext_rxn)/(self.totalpressureH2+self.totalpressureO2+self.pressureinert-0.5*self.ext_rxn)*self.totalpressure
+    self.partial_O2= (self.totalpressureO2-0.5*self.ext_rxn)/(self.totalpressureH2+self.totalpressureO2+self.pressureinert-0.5*self.ext_rxn)*self.totalpressure
+    self.partial_H20= (self.ext_rxn)/(self.totalpressureH2 + self.totalpressureO2 +self.pressureinert - 1/2*self.ext_rxn)*self.totalpressure
+    
+    self.kB = 1.38064852*10**(-23) # J/K, Boltzmann Constant
+    self.h = 6.62607004*10**(-34) # J*s, Plank's Constants
+    self.mH2 = 1.00784*2/(6.022*10**23)/1000 # kg, H2 Mass
+    self.mO2 = 31.999/(6.022*10**23)/1000 # kg, O2 Mass
+    self.kB2 = 8.617333262145*10**(-5) # eV/K, Boltzmann Constant
+    self.I_H2 = self.mH2/4*(0.747277565*10**(-10))**2 # kg*m^2, H2 moment of inertia
+    self.I_O2 = self.mO2/4*(1.239620627*10**(-10))**2 # kg*m^2, O2 moment of inertia
+
+    self.lamb_H = self.h/(2*self.pi*self.mH2*self.kB*self.T)**(1/2)
+    self.lamb_O = self.h/(2*self.pi*self.mO2*self.kB*self.T)**(1/2)
+    self.Zrot_H2 = (8*self.pi*self.I_H2*self.kB*self.T/2/self.h**2) # H2 rotational partition function
+    self.Zrot_O2 = (8*self.pi*self.I_O2*self.kB*self.T/2/self.h**2) # O2 rotational partition function
+    self.Ztrans_H2 = self.kB*self.T/self.partial_H2*1/self.lamb_H**3 # H2 translational partition function
+    self.Ztrans_O2 = self.kB*self.T/self.partial_O2*1/self.lamb_O**3 # O2 translational partition function
+    self.percent = float(self.SM_input.text) / 100
+    self.EN_p = self.selected_button_sec.data['EN_p']
+    self.Nelec_p= self.selected_button_sec.data['Nelec_p']
+    self.Ed_p= self.selected_button_sec.data['Ed_p']
+    self.Oxo_p= self.selected_button_sec.data['Oxo_p']
+    self.WF_p= self.selected_button_sec.data['WF_p']
+    self.EN = self.percent*self.EN_p + (1-self.percent)*1.91
+    self.Nelec = self.percent*self.Nelec_p + (1-self.percent)*10
+    self.Ed = self.percent*self.Ed_p + (1-self.percent)*-1.6
+    self.Oxo = self.percent*self.Oxo_p + (1-self.percent)*0.2
+    self.WF = self.percent*self.WF_p + (1-self.percent)*4.5
+    
+    self.E_H_111 =  -2.226020380380351 + 0.67556302*self.EN + -0.00206256*self.Nelec + -0.04349742*self.Ed + -1.02433858*self.Oxo + 0.15960867*self.WF
+    self.E_O_111 =  -16.996588072247526 + 1.92509039*self.EN + 0.48636318*self.Nelec + 0.13812323*self.Ed + -2.21438179*self.Oxo + 1.57681775*self.WF
+    self.E_OH_111 = 15.827551542622002 + -2.45163976*self.EN + -0.92428652*self.Nelec + -0.98479147*self.Ed + -0.3735415*self.Oxo + -0.72630852*self.WF
+    #WHAT IS EADS_H again?!!!! same as E_H_111-> EADS_H=>EAO_111, E_O_111->EADS_O,  ERXN=>E_OH_111
+    self.Ke_H = 1/(self.Zrot_H2*self.Ztrans_H2)*2 #np.exp(-2*Eads_H/kB2/T) # missing vibrations OUT OF RANGE WHAT WHYYYY 
+    self.Ke_H_pt2= self.Ke_H**(-2*self.E_H_111/self.kB2/self.T/0.6931471805599453)
+    self.Ke_O = 1/(self.Zrot_O2*self.Ztrans_O2)*2 # np.exp(-2*Eads_O/kB2/T) # missing vibrations
+    self.Ke_O_pt2= self.Ke_O**(-2*self.E_O_111/self.kB2/self.T/0.6931471805599453)
+    self.Ke_OH = 2**(-(self.E_OH_111)/self.kB2/self.T/0.6931471805599453) # np.exp(-Erxn_OH/kB2/T) # missing vibrations
+    self.tS_surf = (1 + (self.Ke_H*self.partial_H2)**(1/2) + (self.Ke_O*self.partial_O2)**(1/2) + self.Ke_OH*(self.Ke_H*self.partial_H2*self.Ke_O*self.partial_O2)**(1/2))**(-1)
+    self.tH_surf = (self.Ke_H*self.partial_H2)**(1/2)*self.tS_surf
+    self.tO_surf = (self.Ke_O*self.partial_O2)**(1/2)*self.tS_surf
+    self.tOH_surf = self.Ke_OH*(self.Ke_H*self.partial_H2*self.Ke_O*self.partial_O2)**(1/2)*self.tS_surf
+  
+    self.x = self.kB*self.T/self.h*self.tOH_surf*self.tH_surf
+    self.mag_cnt = 0
+    if self.x > 10:
+        while self.x > 10:
+            self.x = self.x/10
+            self.mag_cnt = self.mag_cnt + 1
+    elif self.x < 1:
+        while self.x < 1:
+            self.x = self.x*10
+            self.mag_cnt = self.mag_cnt - 1
+        
+    self.chunk = (self.x-1)/(self.x+1)
     
 
-	
-    
-
+    ## equilibrium coverages
+    self.catalystPerf = 2*(self.chunk + 1/3*self.chunk**3 + 1/5*self.chunk**5 + 1/7*self.chunk**7 + 1/9*self.chunk**9 + 1/11*self.chunk**11 + 1/13*self.chunk**13 + 1/15*self.chunk**15 + 1/17*self.chunk**17)/2.302585092994046 + self.mag_cnt
+    self.CP_label.text= self.catalystPerf
   #stores data to the button when clicked
   def TI_button_clicked(self, **event_args):
     """This method is called when this radio button is selected"""
@@ -638,7 +702,7 @@ class Test_Run(Test_RunTemplate):
         self.perfCat_PT()
     elif self.selected_button_prim == self.Ni_button:
         self.costni()
-        #self.perfCat()
+        self.perfCat_Ni()
     else:
         # Display an error message or handle the case when no button is selected
         self.CC_label.text = "Please select a metal button first."
