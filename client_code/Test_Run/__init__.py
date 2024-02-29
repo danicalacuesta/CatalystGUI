@@ -426,7 +426,7 @@ class Test_Run(Test_RunTemplate):
     ## equilibrium coverages
     self.catalystPerf = 2*(self.chunk + 1/3*self.chunk**3 + 1/5*self.chunk**5 + 1/7*self.chunk**7 + 1/9*self.chunk**9 + 1/11*self.chunk**11 + 1/13*self.chunk**13 + 1/15*self.chunk**15 + 1/17*self.chunk**17)/2.302585092994046 + self.mag_cnt
     self.CP_label.text= self.catalystPerf
-  #stores data to the button when clicked
+  # stores data to the button when clicked
   def TI_button_clicked(self, **event_args):
     """This method is called when this radio button is selected"""
     # Access the stored variables directly from the 'data' attribute of the 'TI' button
@@ -559,7 +559,7 @@ class Test_Run(Test_RunTemplate):
     WF_p = Tc_data['WF_p']
     Cost_p = Tc_data['Cost_p']
     MW_p = Tc_data['MW_p']
-    self.selected_button_sec = self.Tc_button
+    self.selected_button_sec = self.TC_button
   def RU_button_clicked(self, **event_args):
     """This method is called when this radio button is selected"""
     Ru_data = self.RU_button.data
