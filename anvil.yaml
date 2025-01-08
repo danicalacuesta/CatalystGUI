@@ -1,65 +1,60 @@
-correct_dependency_ids: {}
-dependencies: []
-services:
-- source: /runtime/services/tables.yml
-  client_config: {}
-  server_config: {}
-startup: {type: form, module: Homepage}
-package_name: News_App
 allow_embedding: false
-name: CatalystGUI
-runtime_options:
-  version: 2
-  client_version: '3'
-  server_version: python3-full
-  server_spec: null
-  server_spec_disabled: {requirements: '', base: python310-minimal}
-metadata: {description: fix cost ni}
-startup_form: null
-native_deps: {head_html: '<link rel="preconnect" href="https://fonts.googleapis.com">
-
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-    <link href="https://fonts.googleapis.com/css2?family=Inter&family=Poppins:wght@200&family=Raleway:wght@200;300;400&display=swap"
-    rel="stylesheet">
-
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-    <link href="https://fonts.googleapis.com/css2?family=Concert+One&family=Inter&family=Poppins:wght@200&family=Raleway:wght@200;300;400&display=swap"
-    rel="stylesheet">'}
+correct_dependency_ids: {}
 db_schema:
   input:
-    title: Input
     client: search
-    server: full
     columns:
-    - name: PM
-      admin_ui: {width: 200}
+    - admin_ui: {width: 200}
+      name: PM
       type: string
-    - name: SM
-      admin_ui: {width: 200}
+    - admin_ui: {width: 200}
+      name: SM
       type: string
-    - name: Secondary Metal Concentration
-      admin_ui: {width: 200}
+    - admin_ui: {width: 200}
+      name: Secondary Metal Concentration
       type: string
-    - name: Temperature
-      admin_ui: {width: 200}
+    - admin_ui: {width: 200}
+      name: Temperature
       type: string
-    - name: Total Pressure
-      admin_ui: {width: 200}
+    - admin_ui: {width: 200}
+      name: Total Pressure
       type: string
-    - name: Hydrogen Composition
-      admin_ui: {width: 200}
+    - admin_ui: {width: 200}
+      name: Hydrogen Composition
       type: string
-    - name: Oxygen Composition
-      admin_ui: {width: 200}
+    - admin_ui: {width: 200}
+      name: Oxygen Composition
       type: string
+    server: full
+    title: Input
   output:
     client: none
-    server: full
     columns: []
+    server: full
     title: Output
+dependencies: []
+metadata: {description: fix cost ni}
+name: OFFICIAL CATGUI
+native_deps:
+  head_html: |-
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter&family=Poppins:wght@200&family=Raleway:wght@200;300;400&display=swap" rel="stylesheet">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Concert+One&family=Inter&family=Poppins:wght@200&family=Raleway:wght@200;300;400&display=swap" rel="stylesheet">
+package_name: News_App
 renamed: true
+runtime_options:
+  client_version: '3'
+  server_spec: null
+  server_spec_disabled: {base: python310-minimal, requirements: ''}
+  server_version: python3-full
+  version: 2
+services:
+- client_config: {}
+  server_config: {}
+  source: /runtime/services/tables.yml
+startup: {module: Homepage, type: form}
+startup_form: null
