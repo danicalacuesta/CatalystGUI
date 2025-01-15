@@ -369,18 +369,6 @@ components:
   name: image_2
   properties: {}
   type: Image
-- layout_properties:
-    col_widths: {}
-    grid_position: MFYFSR,PZMOJO
-  name: button_1
-  properties: {align: center, background: 'theme:Error', bold: false, border: '', enabled: true, font: '', font_size: null, foreground: '', icon: '', icon_align: left, italic: false, role: filled-button, spacing_above: small, spacing_below: small, text: Reset Graphs, tooltip: '', underline: false, visible: true}
-  type: Button
-- layout_properties:
-    col_widths: {}
-    grid_position: MFYFSR,HPUZCM
-  name: exit_button
-  properties: {align: center, background: 'theme:On Primary Container', bold: false, border: '', enabled: true, font: '', font_size: null, foreground: '#FFF', icon: '', icon_align: left, italic: false, role: null, spacing_above: small, spacing_below: small, text: Exit, tooltip: '', underline: false, visible: true}
-  type: Button
 container:
   properties: {background: '', border: '', col_spacing: medium, col_widths: '{"ZZZVNB":20,"RMPUMS":20,"TWZKUC":20,"QBMKHJ":20,"UHJSSH":5,"ATVXVL":35,"FBJGQI":20,"SFSQNA":20,"FPHZWR":5,"WWNZMK":15,"EUITGN":20,"BZNWVE":5,"CULYCT":5,"ZZRZWX":5,"BTEJBJ":5,"AAZXXT":5,"NFRKKC":5,"IQPJVH":5,"XTYFYP":5,"QGURJR":20,"OJACRP":5,"HXFMBR":5,"IRBJCJ":5,"EVFIID":5,"LUEWIK":5,"GSIIVJ":5,"DSBJQH":5,"GIMSMX":5,"VXSQMH":20,"OJOGAT":5,"SCKXKN":5,"FFLOGG":5,"WSISJO":5,"YZAXHW":5,"JPDTJX":5,"IDYGGI":5,"AVZRJH":5}', foreground: '', role: null, spacing_above: small, spacing_below: small, tooltip: '', visible: true, wrap_on: mobile}
   type: ColumnPanel
